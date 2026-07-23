@@ -16,6 +16,10 @@
   flex: 1;
 }
 
+.columns-feature.columns-feature-3-cols > div {
+  gap: 30px;
+}
+
 .columns-feature img {
   display: block;
   width: 100%;
@@ -47,10 +51,6 @@
 .columns-feature.columns-feature-3-cols {
   background-color: var(--te-navy);
   padding: 30px;
-}
-
-.columns-feature.columns-feature-3-cols > div {
-  gap: 30px;
 }
 
 .columns-feature.columns-feature-3-cols > div > div {

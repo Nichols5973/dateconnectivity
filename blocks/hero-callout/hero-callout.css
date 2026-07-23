@@ -9,11 +9,6 @@
   color: var(--heading-color);
 }
 
-/* The authored image cell / row is empty on this page — hide it. */
-.hero-callout > div:first-child {
-  display: none;
-}
-
 /* Content row: copy left, CTA right. Mobile-first = stacked. */
 .hero-callout > div {
   display: flex;
@@ -30,6 +25,11 @@
   align-items: flex-start;
   gap: 8px;
   width: 100%;
+}
+
+/* The authored image cell / row is empty on this page — hide it. */
+.hero-callout > div:first-child {
+  display: none;
 }
 
 /* Headline / copy — override global h2 (uppercase, 24px) to match source. */
