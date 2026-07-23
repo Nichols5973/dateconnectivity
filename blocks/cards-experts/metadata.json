@@ -1,0 +1,42 @@
+{
+  "variantName": "cards-experts",
+  "baseBlock": "cards",
+  "version": "1.0.0",
+  "created": "2026-07-23T13:58:13.477Z",
+  "sourceContext": {
+    "originUrl": "https://www.te.com/en/industries/aerospace.html",
+    "originPage": "TE.com aerospace industry landing page",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "wide",
+    "purpose": "people-bios",
+    "imagePattern": "large"
+  },
+  "contentPattern": {
+    "structure": "portrait + name + role + contact link",
+    "buttonCount": 1,
+    "imageCount": 1
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "team/expert contact grids",
+      "people bio cards with portrait + name + role"
+    ],
+    "notSuitableFor": [
+      "product promo grids",
+      "document resource lists"
+    ]
+  },
+  "usage": {
+    "pagesUsing": [
+      "/en/industries/aerospace"
+    ],
+    "sections": [
+      "S13"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-07-23T13:58:13.477Z"
+  }
+}

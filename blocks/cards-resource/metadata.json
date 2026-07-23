@@ -1,0 +1,42 @@
+{
+  "variantName": "cards-resource",
+  "baseBlock": "cards",
+  "version": "1.0.0",
+  "created": "2026-07-23T13:58:13.477Z",
+  "sourceContext": {
+    "originUrl": "https://www.te.com/en/industries/aerospace.html",
+    "originPage": "TE.com aerospace industry landing page",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "compact",
+    "purpose": "resource-list",
+    "imagePattern": "icon"
+  },
+  "contentPattern": {
+    "structure": "doc icon + type label + linked title",
+    "buttonCount": 0,
+    "imageCount": 0
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "downloadable brochure/whitepaper resource lists",
+      "document link lists with type labels"
+    ],
+    "notSuitableFor": [
+      "image promo grids",
+      "people bios"
+    ]
+  },
+  "usage": {
+    "pagesUsing": [
+      "/en/industries/aerospace"
+    ],
+    "sections": [
+      "S5"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-07-23T13:58:13.477Z"
+  }
+}

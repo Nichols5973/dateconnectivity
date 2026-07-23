@@ -1,0 +1,112 @@
+/* columns-feature — TE.com media/video feature columns
+ * Two variants (distinguished by column count applied in JS):
+ *   - columns-feature-3-cols  → dark navy "media-bar" band (Innovation Podcast / Whitepaper / Featured Story)
+ *   - columns-feature-2-cols  → light video-feature (centered heading + description under a media thumb)
+ * Values extracted from getComputedStyle on te.com/en/industries/aerospace.
+ */
+
+/* ---------- shared base (mobile-first: stacked) ---------- */
+.columns-feature > div {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.columns-feature > div > div {
+  flex: 1;
+}
+
+.columns-feature.columns-feature-3-cols > div {
+  gap: 30px;
+}
+
+.columns-feature img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- 2-col video feature ---------- */
+.columns-feature.columns-feature-2-cols > div > div {
+  text-align: center;
+}
+
+.columns-feature.columns-feature-2-cols h3 {
+  margin: 15px 0 5px;
+  font-family: var(--heading-font-family);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--heading-color);
+}
+
+.columns-feature.columns-feature-2-cols p {
+  margin: 0 0 5px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-color);
+}
+
+/* ---------- 3-col dark media-bar ---------- */
+.columns-feature.columns-feature-3-cols {
+  background-color: var(--te-navy);
+  padding: 30px;
+}
+
+.columns-feature.columns-feature-3-cols > div > div {
+  text-align: left;
+}
+
+.columns-feature.columns-feature-3-cols h3 {
+  margin: 0 0 25px;
+  font-family: var(--heading-font-family);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.columns-feature.columns-feature-3-cols p {
+  margin: 0 0 10px;
+  font-size: 16px;
+  line-height: 1.43;
+  color: #fff;
+}
+
+.columns-feature.columns-feature-3-cols a:any-link {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--te-orange);
+  text-decoration: underline;
+}
+
+.columns-feature.columns-feature-3-cols a:hover {
+  color: var(--te-orange);
+  text-decoration: underline;
+}
+
+/* the media-bar links are plain text links, not EDS buttons — reset any button decoration */
+.columns-feature.columns-feature-3-cols a.button:any-link {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  font-weight: 400;
+  background: transparent;
+  color: var(--te-orange);
+  text-decoration: underline;
+}
+
+/* ---------- desktop: side-by-side ---------- */
+@media (width >= 900px) {
+  .columns-feature > div {
+    flex-direction: row;
+    gap: 24px;
+  }
+
+  .columns-feature.columns-feature-3-cols > div {
+    justify-content: space-around;
+    gap: 30px;
+  }
+}

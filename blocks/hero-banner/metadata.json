@@ -1,0 +1,44 @@
+{
+  "variantName": "hero-banner",
+  "baseBlock": "hero",
+  "version": "1.0.0",
+  "created": "2026-07-23T13:58:13.477Z",
+  "sourceContext": {
+    "originUrl": "https://www.te.com/en/industries/aerospace.html",
+    "originPage": "TE.com aerospace industry landing page",
+    "blockPosition": "top"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "spacious",
+    "purpose": "industry-hero",
+    "imagePattern": "large"
+  },
+  "contentPattern": {
+    "structure": "eyebrow + heading + paragraph + 1 CTA",
+    "buttonCount": 1,
+    "imageCount": 1
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "industry/landing page hero banners",
+      "full-width image banners with heading + CTA",
+      "bottom-of-page image CTA banners"
+    ],
+    "notSuitableFor": [
+      "plain text intros",
+      "compact solid-color callout strips"
+    ]
+  },
+  "usage": {
+    "pagesUsing": [
+      "/en/industries/aerospace"
+    ],
+    "sections": [
+      "S1",
+      "S15"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-07-23T13:58:13.477Z"
+  }
+}

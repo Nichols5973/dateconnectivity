@@ -1,0 +1,43 @@
+{
+  "variantName": "hero-callout",
+  "baseBlock": "hero",
+  "version": "1.0.0",
+  "created": "2026-07-23T13:58:13.477Z",
+  "sourceContext": {
+    "originUrl": "https://www.te.com/en/industries/aerospace.html",
+    "originPage": "TE.com aerospace industry landing page",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "grey",
+    "density": "compact",
+    "purpose": "callout-cta",
+    "imagePattern": "noimg"
+  },
+  "contentPattern": {
+    "structure": "copy + 1 CTA",
+    "buttonCount": 1,
+    "imageCount": 0
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "compact full-width CTA/interrupter bands",
+      "download or contact callouts with a single link"
+    ],
+    "notSuitableFor": [
+      "large image hero banners",
+      "multi-item grids"
+    ]
+  },
+  "usage": {
+    "pagesUsing": [
+      "/en/industries/aerospace"
+    ],
+    "sections": [
+      "S8",
+      "S10"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-07-23T13:58:13.477Z"
+  }
+}
