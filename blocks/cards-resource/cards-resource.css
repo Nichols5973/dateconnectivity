@@ -1,0 +1,110 @@
+/* Block: cards-resource -- TE "featured documents" downloadable-document list.
+   Values extracted from te.com div.featured-documents computed styles.
+   Source: white document tiles with a folded top-right corner on a light-gray
+   panel; download-icon accent, muted doctype label, TE-blue title link. */
+
+/* Light-gray panel that wraps the whole list (source .te-featured-docs bg). */
+.cards-resource {
+  background-color: #f7f7f7;
+  padding: 25px;
+}
+
+/* Responsive tile grid. Source tiles are ~294px inline-block, ~3 per row. */
+.cards-resource > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+
+@media (width >= 600px) {
+  .cards-resource > ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width >= 900px) {
+  .cards-resource > ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Each list item is a white document tile. */
+.cards-resource > ul > li {
+  position: relative;
+  display: block;
+  background-color: #fff;
+  border: 1px solid #ededee;
+  overflow: hidden;
+}
+
+/* Folded top-right corner (source a::before -- 25px square in panel color). */
+.cards-resource > ul > li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 25px 25px 0;
+  border-color: transparent #f7f7f7 transparent transparent;
+  z-index: 1;
+}
+
+/* Content cell -- padding matches source link padding (14px). */
+.cards-resource .cards-resource-card-body {
+  position: relative;
+  margin: 0;
+  padding: 14px;
+}
+
+/* The empty first cell was the (icon) image column in the source -- hide it. */
+.cards-resource .cards-resource-card-body:empty {
+  display: none;
+}
+
+/* Download-icon accent (source used a te-icon glyph, stripped on import). */
+.cards-resource .cards-resource-card-body::before {
+  content: "";
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin-bottom: 8px;
+  background-color: #0066a1;
+  mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 3h2v9.2l3-3 1.4 1.4-5.4 5.4-5.4-5.4L8 9.2l3 3V3zM5 18h14v2H5z"/></svg>') no-repeat center / contain;
+}
+
+/* Doctype label ("Brochure" / "White Paper"). */
+.cards-resource .cards-resource-card-body p {
+  margin: 0;
+  color: #3f4348;
+  font-family: var(--heading-font-family);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* Title heading -- sits tight under the label; carries the link styling. */
+.cards-resource .cards-resource-card-body h3 {
+  margin: 2px 0 0;
+  font-family: var(--heading-font-family);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+/* Title link -- TE blue, cyan on hover. */
+.cards-resource .cards-resource-card-body h3 a:any-link {
+  color: #0066a1;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.cards-resource .cards-resource-card-body h3 a:hover,
+.cards-resource .cards-resource-card-body h3 a:focus {
+  color: var(--link-hover-color);
+  text-decoration: none;
+}

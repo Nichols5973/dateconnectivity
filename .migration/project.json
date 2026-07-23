@@ -1,0 +1,10 @@
+{
+  "type": "xwalk",
+  "sites": {
+    "dateconnectivity": {
+      "previewOrg": "Nichols5973",
+      "previewSite": "dateconnectivity",
+      "libraryUrl": "https://main--sta-xwalk-boilerplate--aemysites.aem.page/tools/sidekick/library.json"
+    }
+  }
+}

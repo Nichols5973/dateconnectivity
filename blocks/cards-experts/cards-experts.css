@@ -1,0 +1,90 @@
+/* Block: cards-experts -- people/expert bio grid (TE aerospace experts) */
+/* Values extracted from te.com computed styles:
+   - 4-up grid on desktop, cards ~223px wide, ~22px gap, wrapping
+   - image box 220x153, name #0066a1 Avenir 12px/900, role #666 14px/200
+   - te.com shows only portrait + name + role in the collapsed grid state;
+     extended bio copy is hidden until a card is expanded. */
+
+.cards-experts > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px 22px;
+}
+
+.cards-experts > ul > li {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+/* image cell: fixed-ratio portrait box (~220 x 153 => ~1.44:1) */
+.cards-experts .cards-experts-card-image {
+  line-height: 0;
+}
+
+.cards-experts .cards-experts-card-image p {
+  margin: 0;
+}
+
+.cards-experts .cards-experts-card-image picture {
+  display: block;
+}
+
+.cards-experts .cards-experts-card-image img {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  aspect-ratio: 220 / 153;
+  object-fit: cover;
+  background-color: var(--light-color);
+}
+
+/* text cell: name + role, indented 10px like the source */
+.cards-experts .cards-experts-card-body {
+  margin: 10px 0 0;
+  padding: 0 10px;
+}
+
+.cards-experts .cards-experts-card-body h3 {
+  margin: 0;
+  font-family: var(--heading-font-family);
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 18px;
+  text-transform: none;
+  color: #0066a1;
+}
+
+/* the role/title is the first paragraph directly after the name */
+.cards-experts .cards-experts-card-body h3 + p {
+  margin: 10px 0 0;
+  font-family: var(--heading-font-family);
+  font-size: 14px;
+  font-weight: 200;
+  line-height: 1.3;
+  color: var(--text-color);
+}
+
+/* te.com hides the extended bio copy (long description, "Applications",
+   "Ask about", "Download bio") in the default collapsed grid state.
+   Hide every element that follows the role paragraph to match the source. */
+.cards-experts .cards-experts-card-body > h3 + p ~ * {
+  display: none;
+}
+
+/* tablet: 2-up */
+@media (width >= 600px) {
+  .cards-experts > ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* desktop: 4-up wrapping grid, matching te.com */
+@media (width >= 900px) {
+  .cards-experts > ul {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

@@ -1,0 +1,108 @@
+/* Block: hero-callout — CSS derived from te.com featured-alert computed styles.
+   Source band: light-grey #f0f2f3, bold navy copy on the left, bold orange
+   text CTA on the right. Stacks vertically on mobile. */
+
+/* Grey band spans the content column (EDS constrains .section > div to 1200px). */
+.hero-callout {
+  box-sizing: border-box;
+  background-color: var(--light-color); /* #f0f2f3 */
+  color: var(--heading-color);
+}
+
+/* The authored image cell / row is empty on this page — hide it. */
+.hero-callout > div:first-child {
+  display: none;
+}
+
+/* Content row: copy left, CTA right. Mobile-first = stacked. */
+.hero-callout > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 24px;
+}
+
+/* Text cell holds the headline (copy) and the CTA link. */
+.hero-callout > div > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+}
+
+/* Headline / copy — override global h2 (uppercase, 24px) to match source. */
+.hero-callout h2 {
+  margin: 0;
+  font-family: var(--heading-font-family);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 24px;
+  text-transform: none;
+  color: var(--heading-color); /* #2e4957 */
+}
+
+/* CTA — te.com renders it as plain bold orange text, not a pill button.
+   EDS auto-decorates a lone <p><a> into .button-container / a.button, so
+   reset that back to a plain text link. */
+.hero-callout p {
+  margin: 0;
+}
+
+.hero-callout .button-container {
+  margin: 0;
+}
+
+.hero-callout a,
+main .hero-callout a.button:any-link {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  font-family: var(--heading-font-family);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 24px;
+  text-decoration: none;
+  white-space: normal;
+  color: #e98300; /* source callout accent orange */
+}
+
+.hero-callout a:hover,
+main .hero-callout a.button:any-link:hover {
+  background-color: transparent;
+  border: 0;
+  color: var(--te-orange); /* #ff6200 */
+  text-decoration: underline;
+}
+
+/* Desktop: single horizontal band — copy left, CTA pushed to the right. */
+@media (width >= 900px) {
+  .hero-callout > div {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 24px 42px 18px;
+  }
+
+  .hero-callout > div > div {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .hero-callout h2 {
+    flex: 0 1 auto;
+  }
+
+  .hero-callout .button-container,
+  .hero-callout p {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}

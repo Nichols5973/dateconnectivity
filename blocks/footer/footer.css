@@ -1,5 +1,6 @@
 footer {
-  background-color: var(--light-color);
+  background-color: var(--te-navy);
+  color: #fff;
   font-size: var(--body-font-size-xs);
 }
 
@@ -10,11 +11,75 @@ footer .footer > div {
 }
 
 footer .footer p {
+  margin: 0 0 12px;
+  color: #d7dee2;
+}
+
+/* Link columns — the first footer div holds the h4 headings + link lists */
+footer .footer > div:first-child {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px 32px;
+}
+
+footer .footer h4 {
+  margin: 16px 0 8px;
+  color: #fff;
+  font-family: var(--heading-font-family);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+footer .footer ul {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+footer .footer li {
+  margin: 0 0 8px;
+  line-height: 1.4;
+}
+
+footer .footer a:any-link {
+  color: #d7dee2;
+  text-decoration: none;
+}
+
+footer .footer a:hover {
+  color: var(--te-cyan);
+  text-decoration: underline;
+}
+
+/* Legal / policy bar — the second footer div (blurb + policy links + copyright) */
+footer .footer > div:last-child {
+  border-top: 1px solid rgb(255 255 255 / 15%);
+  padding-top: 20px;
+}
+
+footer .footer > div:last-child ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 12px 0;
+}
+
+footer .footer > div:last-child li {
   margin: 0;
 }
 
 @media (width >= 900px) {
   footer .footer > div {
-    padding: 40px 32px 24px;
+    padding: 48px 32px 24px;
+  }
+
+  footer .footer > div:first-child {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0 32px;
+  }
+
+  /* "Connect With Us" is the 4th heading — let it sit in the last column */
+  footer .footer h4 {
+    margin-top: 0;
   }
 }

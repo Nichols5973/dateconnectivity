@@ -1,0 +1,69 @@
+{
+  "metadata": {
+    "projectType": "xwalk"
+  },
+  "templates": [
+    {
+      "name": "industry-landing-page",
+      "urls": [
+        "https://www.te.com/en/industries/aerospace.html"
+      ],
+      "representativeUrl": "https://www.te.com/en/industries/aerospace.html",
+      "coverageGaps": [],
+      "description": "TE.com industry landing page (aerospace) with hero banner, intro copy, application/product category card grids, brochure/whitepaper resource links, video features, expert contacts, and an insights/related content card grid.",
+      "blocks": [
+        {
+          "name": "hero-banner",
+          "instances": [
+            "div.hero-container.editorial-parsys > div.hero-story.section",
+            "div.promo-grid-content-bottom.editorial-parsys > div.interrupter-bar.section"
+          ]
+        },
+        {
+          "name": "hero-callout",
+          "instances": [
+            "div.featured-alert.section"
+          ]
+        },
+        {
+          "name": "cards-promo",
+          "instances": [
+            "div.promo-grid-content-top.editorial-parsys > div.compact-product-promo-container.section",
+            "div.promo-grid-container.editorial-parsys"
+          ]
+        },
+        {
+          "name": "cards-resource",
+          "instances": [
+            "div.promo-grid-content-top.editorial-parsys > div.featured-documents.section"
+          ]
+        },
+        {
+          "name": "cards-experts",
+          "instances": [
+            "div.promo-grid-content-top.editorial-parsys > div.bio-container.section"
+          ]
+        },
+        {
+          "name": "columns-feature",
+          "instances": [
+            "div.te-multi-column-video.section",
+            "div.media-bar.section"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "S11",
+          "name": "Innovation Podcast Whitepaper Featured Story 3-up feature",
+          "selector": "div.media-bar.section",
+          "style": "dark",
+          "blocks": [
+            "columns-feature"
+          ],
+          "defaultContent": []
+        }
+      ]
+    }
+  ]
+}

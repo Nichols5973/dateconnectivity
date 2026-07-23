@@ -1,0 +1,45 @@
+{
+  "variantName": "columns-feature",
+  "baseBlock": "columns",
+  "version": "1.0.0",
+  "created": "2026-07-23T13:58:13.477Z",
+  "sourceContext": {
+    "originUrl": "https://www.te.com/en/industries/aerospace.html",
+    "originPage": "TE.com aerospace industry landing page",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "mixed",
+    "density": "wide",
+    "purpose": "multi-column-feature",
+    "imagePattern": "large"
+  },
+  "contentPattern": {
+    "structure": "N side-by-side panels each with media/heading/link",
+    "buttonCount": 0,
+    "imageCount": 1
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "two-up and three-up feature panels",
+      "side-by-side video features",
+      "multi-panel podcast/whitepaper/story rows"
+    ],
+    "notSuitableFor": [
+      "single-item hero banners",
+      "uniform repeating card grids"
+    ]
+  },
+  "usage": {
+    "pagesUsing": [
+      "/en/industries/aerospace"
+    ],
+    "sections": [
+      "S7",
+      "S11",
+      "S12"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-07-23T13:58:13.477Z"
+  }
+}

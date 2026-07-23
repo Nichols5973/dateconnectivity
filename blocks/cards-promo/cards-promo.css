@@ -1,0 +1,100 @@
+/* cards-promo — TE promo tile grid (image on top, navy title link, small caption) */
+
+.cards-promo > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px 20px;
+}
+
+@media (width >= 700px) {
+  .cards-promo > ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width >= 900px) {
+  .cards-promo > ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Card — plain white tile, no border/shadow (matches te.com promo tiles) */
+.cards-promo > ul > li {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--background-color);
+}
+
+/* Image cell sits on top, full width */
+.cards-promo .cards-promo-card-image {
+  order: -1;
+  line-height: 0;
+}
+
+.cards-promo .cards-promo-card-image p {
+  margin: 0;
+}
+
+.cards-promo .cards-promo-card-image picture {
+  display: block;
+}
+
+.cards-promo .cards-promo-card-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 7 / 5;
+  object-fit: cover;
+}
+
+/* Text cell */
+.cards-promo .cards-promo-card-body {
+  padding: 8px 0 0;
+}
+
+/* Empty image/body cells (text-only cards) collapse cleanly */
+.cards-promo .cards-promo-card-image:empty,
+.cards-promo .cards-promo-card-body:empty {
+  display: none;
+}
+
+/* Category / eyebrow tag (first paragraph) */
+.cards-promo .cards-promo-card-body p:first-child {
+  margin: 0;
+  font-size: var(--body-font-size-xs);
+  font-weight: 300;
+  line-height: 18px;
+  color: #3f4348;
+}
+
+/* Title link — Avenir 900, navy, turns cyan on hover */
+.cards-promo .cards-promo-card-body h3 {
+  margin: 6px 0 0;
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-m);
+  font-weight: 900;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.cards-promo .cards-promo-card-body h3 a:any-link {
+  color: var(--te-navy);
+  text-decoration: none;
+}
+
+.cards-promo .cards-promo-card-body h3 a:hover,
+.cards-promo .cards-promo-card-body h3 a:focus {
+  color: var(--te-cyan);
+  text-decoration: none;
+}
+
+/* Description (trailing paragraphs) */
+.cards-promo .cards-promo-card-body p:not(:first-child) {
+  margin: 10px 0 0;
+  font-size: var(--body-font-size-s);
+  font-weight: 400;
+  line-height: 22px;
+  color: #747678;
+}
