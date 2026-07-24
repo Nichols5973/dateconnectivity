@@ -1,0 +1,61 @@
+{
+  "definitions": [
+    {
+      "title": "Cards Experts",
+      "id": "cards-experts",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Cards Experts",
+              "filter": "cards-experts"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Card Expert",
+      "id": "cards-experts-item",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Card Expert",
+              "model": "cards-experts-item"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "cards-experts-item",
+      "fields": [
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "image",
+          "label": "Image",
+          "multi": false
+        },
+        {
+          "component": "richtext",
+          "name": "text",
+          "value": "",
+          "label": "Text",
+          "valueType": "string"
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "cards-experts",
+      "components": ["cards-experts-item"]
+    }
+  ]
+}

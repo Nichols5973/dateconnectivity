@@ -1,0 +1,56 @@
+/* hero-callout — compact full-width promo band (headline + single CTA) */
+.hero-callout {
+  background-color: var(--light-color);
+}
+
+/* Content row: copy + CTA, mobile-first stacked. */
+.hero-callout > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* Text cell holds the headline (copy) and the CTA link. */
+.hero-callout > div > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+}
+
+/* The authored image cell / row is empty on this page — hide it. */
+.hero-callout .hero-callout-image {
+  display: none;
+}
+
+.hero-callout h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: none;
+  color: var(--te-navy);
+}
+
+.hero-callout p {
+  margin: 0;
+}
+
+@media (width >= 900px) {
+  .hero-callout > div {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 32px;
+  }
+
+  .hero-callout > div > div {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

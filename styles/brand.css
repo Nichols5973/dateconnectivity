@@ -1,0 +1,31 @@
+/* TE Connectivity brand tokens — extracted from te.com */
+:root {
+  /* fonts */
+  --heading-font-family: "Avenir", "Avenir W02", "Hind", helvetica, arial, sans-serif;
+  --body-font-family: "Hind", helvetica, arial, sans-serif;
+
+  /* colors */
+  --background-color: #fff;
+  --text-color: #666;
+  --heading-color: #2e4957;
+  --link-color: #007bc1;
+  --link-hover-color: #3db7e4;
+  --te-navy: #2e4957;
+  --te-cyan: #3db7e4;
+  --te-orange: #ff6200;
+  --te-link: #0066a1;
+  --light-color: #f0f2f3;
+  --dark-color: #2e4957;
+
+  /* spacing */
+  --section-padding: 30px;
+  --nav-height: 46px;
+
+  /* heading sizes (desktop) */
+  --heading-size-xxl: 36px;
+  --heading-size-xl: 28px;
+  --heading-size-l: 24px;
+  --heading-size-m: 18px;
+  --heading-size-s: 16px;
+  --heading-size-xs: 14px;
+}

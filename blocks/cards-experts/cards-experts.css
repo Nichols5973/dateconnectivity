@@ -1,0 +1,69 @@
+/* cards-experts — people/expert bio grid (TE aerospace experts), collapsed state */
+.cards-experts ul {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards-experts li {
+  display: flex;
+  flex-direction: column;
+}
+
+.cards-experts .cards-experts-card-image {
+  margin-bottom: 10px;
+  max-width: 220px;
+}
+
+.cards-experts .cards-experts-card-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 220 / 153;
+  object-fit: cover;
+  background: var(--light-color);
+}
+
+.cards-experts .cards-experts-card-body {
+  padding-left: 10px;
+}
+
+.cards-experts .cards-experts-card-body h3 {
+  margin: 0 0 2px;
+  font-family: var(--heading-font-family);
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.3;
+  text-transform: none;
+  color: var(--te-link);
+}
+
+/* role/title = first paragraph */
+.cards-experts .cards-experts-card-body p:first-of-type {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--text-color);
+}
+
+/* collapsed grid state: hide extended bio copy + download link/button */
+.cards-experts .cards-experts-card-body p:not(:first-of-type),
+.cards-experts .cards-experts-card-body ul,
+.cards-experts .cards-experts-card-body .button-container,
+.cards-experts .cards-experts-card-body a.button {
+  display: none;
+}
+
+@media (width >= 700px) {
+  .cards-experts ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width >= 900px) {
+  .cards-experts ul {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

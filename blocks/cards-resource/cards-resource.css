@@ -1,0 +1,75 @@
+/* cards-resource — downloadable document tiles (doc-type label + linked title) */
+.cards-resource {
+  background-color: #f7f7f7;
+  padding: 25px;
+}
+
+.cards-resource ul {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards-resource li {
+  position: relative;
+  background: #fff;
+  border: 1px solid #ededee;
+  padding: 14px 14px 14px 44px;
+}
+
+/* download icon (recreated as CSS — original te-icon glyph stripped on import) */
+.cards-resource li::before {
+  content: '';
+  position: absolute;
+  top: 16px;
+  left: 14px;
+  width: 18px;
+  height: 18px;
+  background-color: var(--te-link);
+  mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 16l-6-6h4V3h4v7h4l-6 6zm-8 3h16v2H4v-2z"/></svg>') no-repeat center / contain;
+}
+
+.cards-resource .cards-resource-card-image {
+  display: none;
+}
+
+/* doc-type label (Brochure / White Paper) */
+.cards-resource .cards-resource-card-body p {
+  margin: 0 0 2px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #3f4348;
+}
+
+.cards-resource .cards-resource-card-body h3 {
+  margin: 0;
+  font-family: var(--heading-font-family);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.25;
+  text-transform: none;
+}
+
+.cards-resource .cards-resource-card-body h3 a:any-link {
+  color: var(--te-link);
+  text-decoration: none;
+}
+
+.cards-resource .cards-resource-card-body h3 a:hover {
+  color: var(--te-cyan);
+}
+
+@media (width >= 700px) {
+  .cards-resource ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width >= 900px) {
+  .cards-resource ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

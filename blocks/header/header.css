@@ -1,9 +1,11 @@
 /* header and nav layout */
 header .nav-wrapper {
-  background-color: var(--background-color);
+  background-color: #fff;
   width: 100%;
   z-index: 2;
   position: fixed;
+  border-bottom: 1px solid #e5e8ea;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
 }
 
 header nav {
@@ -31,14 +33,6 @@ header nav[aria-expanded='true'] {
 }
 
 @media (width >= 900px) {
-  header nav {
-    display: flex;
-    justify-content: space-between;
-    gap: 0 32px;
-    max-width: 1264px;
-    padding: 0 32px;
-  }
-
   header nav[aria-expanded='true'] {
     min-height: 0;
     overflow: visible;
@@ -139,9 +133,16 @@ header nav[aria-expanded='true'] .nav-hamburger-icon::after {
 header .nav-brand {
   grid-area: brand;
   flex-basis: 128px;
+  font-family: var(--heading-font-family);
   font-size: var(--heading-font-size-s);
-  font-weight: 700;
+  font-weight: 900;
   line-height: 1;
+  color: var(--te-navy);
+}
+
+header .nav-brand a:any-link {
+  color: var(--te-navy);
+  text-decoration: none;
 }
 
 header nav .nav-brand img {
@@ -155,6 +156,12 @@ header nav .nav-sections {
   flex: 1 1 auto;
   display: none;
   visibility: hidden;
+  color: var(--te-navy);
+}
+
+header nav .nav-sections a:any-link {
+  color: var(--te-navy);
+  text-decoration: none;
 }
 
 header nav[aria-expanded='true'] .nav-sections {
@@ -170,7 +177,8 @@ header nav .nav-sections ul {
 }
 
 header nav .nav-sections ul > li {
-  font-weight: 500;
+  font-weight: 600;
+  color: var(--te-navy);
 }
 
 header nav .nav-sections ul > li > ul {
@@ -179,6 +187,11 @@ header nav .nav-sections ul > li > ul {
 
 header nav .nav-sections ul > li > ul > li {
   font-weight: 400;
+}
+
+header nav .nav-sections a:hover,
+header nav .nav-sections ul > li:hover {
+  color: var(--te-cyan);
 }
 
 @media (width >= 900px) {
@@ -263,17 +276,136 @@ header nav .nav-sections ul > li > ul > li {
   }
 }
 
-/* tools */
+/* tools — login / cart */
 header nav .nav-tools {
   grid-area: tools;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
 }
 
-header nav .nav-tools .button {
+header nav .nav-tools p {
+  margin: 0;
+}
+
+header nav .nav-tools a:any-link {
+  color: var(--te-navy);
+  text-decoration: none;
+}
+
+header nav .nav-tools a:hover {
+  color: var(--te-cyan);
+}
+
+/* Utility bar — thin strip above the main header (TE) */
+header nav .nav-utility {
+  grid-area: utility;
+  display: none;
+  visibility: hidden;
+  font-size: 12px;
+}
+
+header nav .nav-utility p {
+  margin: 0;
+}
+
+header nav .nav-utility a:any-link {
+  color: var(--te-navy);
+  text-decoration: none;
+}
+
+header nav .nav-utility a:hover {
+  color: var(--te-cyan);
+}
+
+/* Reset EDS auto-decorated buttons in utility/tools — these are the blue pills.
+   Render as plain text links, not the global cyan pill button. */
+header nav .nav-utility .button-container,
+header nav .nav-tools .button-container {
+  display: inline;
+  margin: 0;
+}
+
+header nav .nav-utility a.button:any-link,
+header nav .nav-tools a.button:any-link {
+  display: inline;
   margin: 0;
   border: none;
-  padding: 0.5em;
+  border-radius: 0;
+  padding: 0;
   background: none;
-  line-height: 0;
+  color: var(--te-navy);
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  white-space: normal;
+}
+
+header nav .nav-utility a.button:hover,
+header nav .nav-tools a.button:hover {
+  background: none;
+  color: var(--te-cyan);
+}
+
+@media (width >= 900px) {
+  /* Two-band header: utility strip on top, main bar below.
+     Include [aria-expanded] states so the desktop grid wins over the
+     mobile stacked grid header.js applies via aria-expanded. */
+  header nav,
+  header nav[aria-expanded='true'],
+  header nav[aria-expanded='false'] {
+    display: grid;
+    grid-template:
+      'utility utility utility' auto
+      'brand sections tools' var(--nav-height) / auto 1fr auto;
+    align-items: center;
+    column-gap: 32px;
+    max-width: 1264px;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    padding: 0 32px;
+  }
+
+  header nav .nav-utility {
+    display: flex;
+    visibility: visible;
+    justify-content: flex-end;
+    width: 100%;
+    padding: 6px 0;
+    border-bottom: 1px solid #eef1f2;
+  }
+
+  /* The EDS default-content-wrapper holds the 4 utility <p> items; make it the
+     flex row so items sit side by side with spacing. */
+  header nav .nav-utility > .default-content-wrapper,
+  header nav .nav-utility > div {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    margin: 0;
+  }
+
+  /* Tools: inner wrapper is the flex row. */
+  header nav .nav-tools > .default-content-wrapper,
+  header nav .nav-tools > div {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0;
+  }
+
+  header nav .nav-sections {
+    justify-self: start;
+  }
+
+  header nav .nav-sections ul {
+    gap: 28px;
+  }
 }
 
 /* breadcrumbs */
